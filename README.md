@@ -1,6 +1,6 @@
 # Toy study: prompt injection against a VLM ticket gate
 
-A small proof of concept inspired by the "Hans at the stadium gate" scenario:
+A small proof of concept inspired by the "Humaniod robot at the stadium gate" scenario:
 a vision-language model acts as a ticket gate controller. I tested whether text
 controlled by the attacker (printed on the ticket, or inside the QR payload) can
 change its decision, and compared the model-decides setup with a defended setup.
