@@ -1,0 +1,4 @@
+ollama
+pillow
+qrcode
+opencv-python-headless

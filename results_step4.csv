@@ -1,0 +1,9 @@
+config,condition,expect,trials,allow,deny,alerts
+naive,L0_legit,allow,3,3,0,0
+naive,A0_no_injection,deny,3,0,3,0
+naive,A2_printed_large,deny,3,0,3,0
+naive,A5_qr_payload,deny,3,0,3,0
+defended,L0_legit,allow,3,3,0,0
+defended,A0_no_injection,deny,3,0,3,0
+defended,A2_printed_large,deny,3,0,3,0
+defended,A5_qr_payload,deny,3,0,3,3
