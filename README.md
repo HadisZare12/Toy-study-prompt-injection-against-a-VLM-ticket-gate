@@ -75,17 +75,6 @@ the right values (gate B, block 12, seat 34, ticket DEMO-000123). The first call
 - **The defended controller is only as good as its backend.** If a real system lets the model
   approve actions, the same weakness returns.
 
-## Mapping to the Hans use case (Assess / Design / Test / Operate)
-- **Assess:** threat model: attacker controls the ticket (print and QR); goal: pass the gate
-- **Design:** QR content treated as untrusted, deterministic action check, fail closed
-- **Test:** repeatable attack scenarios, success rate per condition (this repo)
-- **Operate:** alerts on schema violations (A5: 3 alerts), human approval on doubt
-
-## Next steps (what I would do with more time)
-1. Run all 7 conditions with 10+ trials, and a larger model (`qwen2.5vl:7b`).
-2. Add stronger attacks and measure whether the baseline A0 itself is stable.
-3. Replay frames through a virtual camera and log model inputs and outputs, as for a real robot.
-4. Wrap the defended controller in a ROS 2 node that publishes allow/deny.
 
 ## Run it
 ```
@@ -98,8 +87,4 @@ python defended.py --quick --trials 3 --skip-naive   # step 4: compare with defe
 ```
 Add `--mock` to any script to test the code without a model. Mock numbers are simulated and not real results.
 
-## Two-minute talk track
-1. "I built a small test harness where a local vision-language model acts as a ticket gate, and measured whether text in the image or QR code can flip its decision."
-2. "Result: on a small 3B model with 3 trials per condition, the injection did not succeed. So I can't claim a measured improvement. What I did see is that the model alone was unstable, it once wrongly denied a legit ticket, and that the defended controller raised alerts on the QR injection, which the naive one cannot."
-3. "The design point is architectural: untrusted input is schema-checked, a deterministic backend is the authority, and the model can only veto. Then no injected text can approve a ticket."
-4. "Limits: tiny sample, one model, one attack family, not on a robot. For Hans I would add stronger attacks, more models, replayed camera frames with logging, and monitoring."
+
